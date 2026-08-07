@@ -73,6 +73,13 @@ self.addEventListener('fetch', (event) => {
   // Only handle our own origin; never intercept third parties.
   if (url.origin !== self.location.origin) return;
 
+  // AUDIO IS LEFT ALONE, deliberately. A media element streams with Range
+  // requests and the server answers 206 Partial Content — and the Cache API
+  // THROWS a TypeError if you hand cache.put() a 206. Intercepting the
+  // soundtrack here would spew failed writes for no gain, so let the browser's
+  // ordinary HTTP cache handle it (which also serves it back when offline).
+  if (/\.(mp3|ogg|m4a|wav)$/i.test(url.pathname) || request.headers.has('range')) return;
+
   const isArt = /\/art\/.*\.(jpg|jpeg|png)$/i.test(url.pathname);
 
   if (isArt) {

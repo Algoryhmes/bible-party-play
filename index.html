@@ -29,7 +29,15 @@
       #app {
         display: flex;
         width: 100vw;
+        /* MOBILE CUTOFF FIX 1 of 3: 100vh on mobile Chrome is the height with
+           the browser UI RETRACTED, which is taller than what is actually
+           visible while the URL bar shows — so the bottom of the game fell off
+           screen. Because body is overflow:hidden the page never scrolls, so
+           the toolbar never retracts and that gap never closes on its own.
+           svh is the SMALL viewport (toolbar shown) — the stable correct size
+           here. The vh line stays first as the fallback for older browsers. */
         height: 100vh;
+        height: 100svh;
       }
       #game {
         flex: 1;
@@ -105,14 +113,17 @@
           transform: none;
         }
       }
-      /* Hide the side panel on narrow screens (phones); the game fills the width. */
-      @media (max-width: 899px) {
+      /* Hide the side panel on phones so the game fills the width. The height
+         rule matters as much as the width one: a large phone in LANDSCAPE can
+         be ~926px wide (past the width breakpoint) but only ~430px tall, and
+         surrendering 300px to the log there squeezes the game badly. */
+      @media (max-width: 899px), (max-height: 560px) {
         #game-log {
           display: none;
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-WradQPqP.js"></script>
+    <script type="module" crossorigin src="./assets/index-CjXpVg1P.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Bh1tDfsg.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-BhP_bJzR.js">
   </head>
